@@ -1,0 +1,105 @@
+{
+  "manifest_version": 3,
+  "name": "AI点睛",
+  "version": "1.0",
+  "description": "Add character to your tweets - AI-powered role-based commenting assistant",
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.twitter.com/*", "*://*.x.com/*"],
+      "js": [
+        "js/libs/DOMPurify-3.2.6/dist/purify.min.js",
+        "js/utils/security-utils.js",
+        "js/utils/core-utils.js",
+        "js/utils/logger.js",
+        "js/components/base/BaseComponent.js",
+        "js/components/base/ComponentContext.js",
+        "js/components/base/SimpleUIComponentFactory.js",
+        "js/services/core/EventManager.js",
+        "js/services/core/SimpleServiceContainer.js",
+        "js/config/constants.js",
+        "js/services/options/apiConfigManager.js",
+        "js/services/AIService.js",
+        "js/services/data/EnhancedDataExtractor.js",
+        "js/components/modal/ModalComponent.js",
+        "js/components/marker/MarkerComponent.js",
+        "js/components/marker/AnalyzeButtonUI.js",
+        "js/components/marker/analysis/AnalysisRenderer.js",
+        "js/components/marker/AnalyzeManager.js",
+        "js/components/marker/AnalyzeButton.js",
+        "js/components/data/DataExtractionManager.js",
+        "js/components/ui/UICoordinator.js",
+        "js/components/BackgroundInfo/BackgroundInfo.js",
+        "js/components/RoleSelector/RoleButton.js",
+        "js/components/RoleSelector/RoleSelector.js",
+        "js/components/CustomPromptEditor/CustomPromptEditor.js",
+        "js/components/tabs/TabButtonComponent.js",
+        "js/components/tabs/TabPanelComponent.js",
+        "js/components/tabs/TabListComponent.js",
+        "js/components/tabs/TabComponent.js",
+        "js/components/marker/AuthorComponent.js",
+        "js/components/UserRoleSelector/UserRoleSelector.js",
+        "js/services/ui/MarkerContentManager.js",
+        "js/core/stateManager.js",
+        "js/core/messageHandler.js",
+        "js/core/initializer.js",
+        "js/content.js"
+      ],
+      "css": [
+        "styles/global.css",
+        "styles/themes.css",
+        "styles/animations.css",
+        "styles/components/modal.css",
+        "styles/components/toggle-switch.css",
+        "styles/components/marker.css",
+        "styles/components/analyze-button.css",
+        "styles/components/background-info.css",
+        "styles/components/role-selector.css",
+        "styles/components/role-button.css",
+        "styles/components/custom-prompt-editor.css",
+        "styles/components/marker-content-manager.css",
+        "styles/components/tabs.css",
+        "styles/components/tab-panel.css",
+        "styles/components/tab-button.css"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "host_permissions": [
+    "*://*.twitter.com/*",
+    "*://*.x.com/*",
+    "https://api.openai.com/*",
+    "https://api.deepseek.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/*",
+        "styles/*"
+      ],
+      "matches": ["*://*.twitter.com/*", "*://*.x.com/*"]
+    }
+  ],
+  "options_page": "options.html"
+} 
